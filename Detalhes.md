@@ -14,7 +14,12 @@ Nesta mesma tela, no topo, há uma barra de pesquisas, que filtrará todo ponto 
 
 Por fim, há a tela de locais favoritos, onde são direcionados todos os locais que o usuário salvou como favorito na tela anterior. Assim como o usuário pode adicionar locais aos favoritos, ele também pode remover locais da aba de favoritos, ao pressionar o mesmo botão de favorito.
 </p>
-
+<hr>
 <h1>Mapa de navegação de telas</h1>
 
 ![Mapa de Navegação](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/blob/main/Images/Mapa%20de%20Navega%C3%A7%C3%A3o.png)
+
+<hr>
+<h1>Widgets</h1>
+
+![](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/blob/main/Images/Widgets.png)
