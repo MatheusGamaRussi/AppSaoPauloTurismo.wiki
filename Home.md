@@ -7,3 +7,4 @@ Explore SP é um aplicativo de comemoração aos <b>470 anos da cidade de São P
 
 Em termos técnicos, o aplicativo é programado e pensado para aplicativos que rodam o sistema operacional (SO) Android, e ele é desenvolvido na linguagem de programação <b>Flutter</b>, criada pela Google
 </p>
+![smartmockups_lusxdnih](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/assets/128054329/a616042f-b8b8-4792-9d12-5e9c2883e8af)
