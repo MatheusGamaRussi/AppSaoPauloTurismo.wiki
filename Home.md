@@ -1,7 +1,7 @@
 <h1>Explore SP - São Paulo como você não conhece</h1>
 Olá! E seja bem-vindo(a) à wiki do <b>Explore SP</b>, o aplicativo dos pontos turísticos da cidade de São Paulo!
 
-![](Images/mockup_01.jpg)
+![Mockup](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/blob/main/Images/mockup_01.jpg)
 
 <h1>O que é?</h1>
 <p>
