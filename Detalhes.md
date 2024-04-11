@@ -22,7 +22,7 @@ Por fim, há a tela de locais favoritos, onde são direcionados todos os locais 
 <hr>
 <h1>Widgets</h1>
 
-![](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/blob/main/Images/Widgets.png)
+![](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/blob/main/Images/Mapa%20de%20Widgets.png)
 
 <p>
 Em nosso aplicativo, utilizaremos alguns elementos que serão necessários para serem feitas algumas funções para o usuário. Sendo eles:
