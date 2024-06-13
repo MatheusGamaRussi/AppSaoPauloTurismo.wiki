@@ -299,7 +299,7 @@ Ao seguir para o meio até o final da tela, vemos o conteúdo em si, apresentand
 A lógica do script, deixando de lado a parte visual do app, funciona de maneira bastante simples. Foi criado uma classe Local que contém os atributos: Nome, Endereço, Caminho da Imagem e Descrição. No script da Homepage, eu importo os dados da classe Local, e depois eu crio 4 variáveis que são referentes às variáveis da classe local, sendo elas: n_local, end_local, path_img_local e desc_local. Descendo um pouco, no widget de TextButton referente à cada local, na propriedade "onPressed", eu atribuo as variáveis anteriormente citadas com os dados do local em questão, crio uma instância da minha classe Local, que recebe como parâmetros, as tais variáveis, e faço uma navegação entre telas, levando como argumento, a instância "local".
 <h3>Tela</h3>
 
-![](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/blob/main/Images/Home.png)
+![](https://raw.githubusercontent.com/MatheusGamaRussi/AppSaoPauloTurismo/main/Images/Home%20(2).png)
 
 <h3>Script</h3>
 
