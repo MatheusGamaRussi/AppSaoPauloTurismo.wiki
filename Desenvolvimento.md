@@ -133,15 +133,15 @@ O script é bem simples. Sua lógica que precisa ser explicada é quanto à tran
 <h3>Script</h3>
 
     import 'package:explore_sp/cadastro.dart';
-import 'package:explore_sp/home.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+    import 'package:explore_sp/home.dart';
+    import 'package:flutter/material.dart';
+    import 'package:flutter/services.dart';
 
-class Usuario {
-  final String nome;
+    class Usuario {
+      final String nome;
 
-  const Usuario(this.nome);
-}
+      const Usuario(this.nome);
+    }
 
 class Login extends StatefulWidget {
   const Login({super.key});
