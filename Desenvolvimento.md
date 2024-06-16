@@ -468,8 +468,8 @@ A lógica por trás do script desta tela é basicamente a mesma explicada anteri
 ![](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/blob/main/Images/Detalhes.png)
 
 <h3>Script</h3>
-    import 'package:explore_sp/local.dart';
-    import 'package:flutter/material.dart';
+     import 'package:explore_sp/local.dart';
+     import 'package:flutter/material.dart';
     
     class DetalhesLocal extends StatelessWidget {
       @override
