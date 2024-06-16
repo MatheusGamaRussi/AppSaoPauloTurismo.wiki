@@ -12,7 +12,7 @@ Todas as telas foram feitas baseadas nos protótipos de baixa resolução anteri
 
     import 'package:flutter/material.dart';
 
-    class Cadastro extends StatefulWidget {
+       class Cadastro extends StatefulWidget {
       const Cadastro({super.key});
       
       @override
@@ -146,9 +146,9 @@ O script é bem simples. Sua lógica que precisa ser explicada é quanto à tran
     class Login extends StatefulWidget {
     const Login({super.key});
 
-  @override
-  State<StatefulWidget> createState() {
-    return LoginStates();
+      @override
+      State<StatefulWidget> createState() {
+      return LoginStates();
       }
     }
 
@@ -282,7 +282,7 @@ O script é bem simples. Sua lógica que precisa ser explicada é quanto à tran
       }
         }
 
-    double getScreenWidth() {
+      double getScreenWidth() {
       // ignore: deprecated_member_use
       return WidgetsBinding.instance.window.physicalSize.width /
       // ignore: deprecated_member_use
@@ -470,7 +470,7 @@ A lógica por trás do script desta tela é basicamente a mesma explicada anteri
 <h3>Script</h3>
     import 'package:explore_sp/local.dart';
     import 'package:flutter/material.dart';
-
+    
     class DetalhesLocal extends StatelessWidget {
       @override
       Widget build(BuildContext context) {
