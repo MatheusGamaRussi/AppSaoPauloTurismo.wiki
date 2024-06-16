@@ -143,36 +143,36 @@ O script é bem simples. Sua lógica que precisa ser explicada é quanto à tran
       const Usuario(this.nome);
     }
 
-class Login extends StatefulWidget {
-  const Login({super.key});
+    class Login extends StatefulWidget {
+    const Login({super.key});
 
   @override
   State<StatefulWidget> createState() {
     return LoginStates();
-  }
-}
+      }
+    }
 
-class LoginStates extends State<Login> {
-  String n_usu = '';
+    class LoginStates extends State<Login> {
+      String n_usu = '';
 
-  @override
-  void initState() {
-    super.initState();
-  }
+      @override
+      void initState() {
+        super.initState();
+      }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: <Widget>[
-          Image.network(
-              'https://raw.githubusercontent.com/MatheusGamaRussi/AppSaoPauloTurismo/main/Images/paulista.jpg'),
-          const SizedBox(
-            height: 105,
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: 50, right: 50),
-            child: TextFormField(
+      @override
+      Widget build(BuildContext context) {
+        return Scaffold(
+          body: Column(
+            children: <Widget>[
+              Image.network(
+                  'https://raw.githubusercontent.com/MatheusGamaRussi/AppSaoPauloTurismo/main/Images/paulista.jpg'),
+                  const SizedBox(
+                height: 105,
+              ),
+              Padding(
+                padding: EdgeInsets.only(left: 50, right: 50),
+                child: TextFormField(
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(
                     borderSide: BorderSide(
@@ -277,17 +277,17 @@ class LoginStates extends State<Login> {
             ],
           )
         ],
-      ),
-    );
-  }
-}
+          ),
+        );
+      }
+        }
 
-double getScreenWidth() {
-  // ignore: deprecated_member_use
-  return WidgetsBinding.instance.window.physicalSize.width /
+    double getScreenWidth() {
+      // ignore: deprecated_member_use
+      return WidgetsBinding.instance.window.physicalSize.width /
       // ignore: deprecated_member_use
       WidgetsBinding.instance.window.devicePixelRatio;
-}
+    }
 
 <h2>Home</h2>
 Por fim, com a tela de cadastro e de Login feitas, foi-se necessário a criação da Homepage do app, que nos apresenta diversas novidades. A começar pelo appBar no topo da página, com um menu hambúrguer, que dará acesso à pagina de locais favoritos assim que ela for feita, bem como um botão de pesquisa, que ainda vai ser implementado.
@@ -304,36 +304,36 @@ A lógica do script, deixando de lado a parte visual do app, funciona de maneira
 <h3>Script</h3>
 
     import 'package:explore_sp/cadastro.dart';
-import 'package:explore_sp/home.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+    import 'package:explore_sp/home.dart';
+    import 'package:flutter/material.dart';
+    import 'package:flutter/services.dart';
 
-class Usuario {
-  final String nome;
+    class Usuario {
+      final String nome;
 
-  const Usuario(this.nome);
-}
+      const Usuario(this.nome);
+    }
 
-class Login extends StatefulWidget {
-  const Login({super.key});
+    class Login extends StatefulWidget {
+      const Login({super.key});
 
-  @override
-  State<StatefulWidget> createState() {
-    return LoginStates();
-  }
-}
+      @override
+      State<StatefulWidget> createState() {
+        return LoginStates();
+      }
+    }
 
-class LoginStates extends State<Login> {
-  String n_usu = '';
+    class LoginStates extends State<Login> {
+      String n_usu = '';
 
-  @override
-  void initState() {
-    super.initState();
-  }
+      @override
+      void initState() {
+        super.initState();
+          }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+      @override
+      Widget build(BuildContext context) {
+      return Scaffold(
       body: Column(
         children: <Widget>[
           Image.network(
@@ -449,16 +449,16 @@ class LoginStates extends State<Login> {
           )
         ],
       ),
-    );
-  }
-}
+        );
+      }
+    }
 
-double getScreenWidth() {
-  // ignore: deprecated_member_use
-  return WidgetsBinding.instance.window.physicalSize.width /
+    double getScreenWidth() {
       // ignore: deprecated_member_use
+      return WidgetsBinding.instance.window.physicalSize.width /
+          // ignore: deprecated_member_use
       WidgetsBinding.instance.window.devicePixelRatio;
-}
+    }
 
 <h2>Detalhes dos Locais</h2>
 E por fim, após a criação da Homepage, bem como os locais e seus respectivos dados, precisamos criar uma tela de detalhes do local. Ele é composto por 4 elementos principais, a imagem do local em maior tamanho para maior nível de detalhes, em seguida, um bloco mostrando o nome do local juntamente de seu endereço com CEP, e finalizando, uma pequena descrição do local.
@@ -468,20 +468,20 @@ A lógica por trás do script desta tela é basicamente a mesma explicada anteri
 ![](https://github.com/MatheusGamaRussi/AppSaoPauloTurismo/blob/main/Images/Detalhes.png)
 
 <h3>Script</h3>
-import 'package:explore_sp/local.dart';
-import 'package:flutter/material.dart';
+    import 'package:explore_sp/local.dart';
+    import 'package:flutter/material.dart';
 
-class DetalhesLocal extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    var local = ModalRoute.of(context)!.settings.arguments as Local;
+    class DetalhesLocal extends StatelessWidget {
+      @override
+      Widget build(BuildContext context) {
+        var local = ModalRoute.of(context)!.settings.arguments as Local;
 
-    return Scaffold(
-      appBar: AppBar(backgroundColor: const Color(0xFF585454)),
-      body: SingleChildScrollView(
-        child: Center(
-          child: Column(
-            children: <Widget>[
+        return Scaffold(
+          appBar: AppBar(backgroundColor: const Color(0xFF585454)),
+          body: SingleChildScrollView(
+            child: Center(
+              child: Column(
+                children: <Widget>[
               Container(
                 margin: EdgeInsets.all(25),
                 width: 500,
@@ -544,8 +544,8 @@ class DetalhesLocal extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
+            ),
+          ),
+        );
+      }
+    }
