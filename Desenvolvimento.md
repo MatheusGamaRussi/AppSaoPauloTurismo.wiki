@@ -12,7 +12,7 @@ Todas as telas foram feitas baseadas nos protótipos de baixa resolução anteri
 
     import 'package:flutter/material.dart';
 
-       class Cadastro extends StatefulWidget {
+    class Cadastro extends StatefulWidget {
       const Cadastro({super.key});
       
       @override
@@ -22,21 +22,38 @@ Todas as telas foram feitas baseadas nos protótipos de baixa resolução anteri
     }
 
     class CadastroStates extends State<Cadastro> {
+      final _formKey = GlobalKey<FormState>();
+
       @override
       Widget build(BuildContext context) {
         return Scaffold(
-          body: Column(
-            children: <Widget>[
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(0.0),
+            child: CadastroForm(formKey: _formKey),
+          ),
+        );
+      }
+    }
+
+    class CadastroForm extends StatelessWidget {
+      final GlobalKey<FormState> formKey;
+
+      const CadastroForm({super.key, required this.formKey});
+
+      @override
+      Widget build(BuildContext context) {
+        return Form(
+          key: formKey,
+          child: Column(
+            children: [
               Image.network(
-                'https://raw.githubusercontent.com/MatheusGamaRussi/AppSaoPauloTurismo/main/Images/paulista.jpg'
+                'https://raw.githubusercontent.com/MatheusGamaRussi/AppSaoPauloTurismo/main/Images/paulista.jpg',
               ),
-              const SizedBox(
-                height: 60,
-              ),
-              const Padding(
-                padding: EdgeInsets.only(left: 50, right: 50),
-                child: TextField(
-                  decoration: InputDecoration(
+              const SizedBox(height: 60),
+              Padding(
+                padding: const EdgeInsets.only(left: 50, right: 50),
+                child: TextFormField(
+                  decoration: const InputDecoration(
                     border: OutlineInputBorder(
                       borderSide: BorderSide(color: Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
                     ),
@@ -44,15 +61,18 @@ Todas as telas foram feitas baseadas nos protótipos de baixa resolução anteri
                     fillColor: Color.fromRGBO(240, 236, 236, 1.0),
                     labelText: 'Nome de usuário',
                   ),
+                  validator: (value){
+                    if (value == null || value.isEmpty) {
+                      return 'Por favor insira um Nome';
+                    } return null;
+                  },
                 ),
               ),
-              const SizedBox(
-                height: 30,
-              ),
-              const Padding(
-                padding: EdgeInsets.only(left: 50, right: 50),
-                child: TextField(
-                  decoration: InputDecoration(
+              const SizedBox(height: 30),
+              Padding(
+                padding: const EdgeInsets.only(left: 50, right: 50),
+                child: TextFormField(
+                  decoration: const InputDecoration(
                     border: OutlineInputBorder(
                       borderSide: BorderSide(color: Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
                     ),
@@ -60,16 +80,23 @@ Todas as telas foram feitas baseadas nos protótipos de baixa resolução anteri
                     fillColor: Color.fromRGBO(240, 236, 236, 1.0),
                     labelText: 'E-mail',
                   ),
+                  validator: (value) {
+                    RegExp emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+                    if (value == null || value.isEmpty) {
+                      return 'Por favor insira um email válido';
+                    } else if (!emailRegex.hasMatch(value)) {
+                      return 'Email inválido';
+                    }
+                    return null;
+                  },
                 ),
               ),
-              const SizedBox(
-                height: 30,
-              ),
-              const Padding(
-                padding: EdgeInsets.only(left: 50, right: 50),
-                child: TextField(
+              const SizedBox(height: 30),
+              Padding(
+                padding: const EdgeInsets.only(left: 50, right: 50),
+                child: TextFormField(
                   obscureText: true,
-                  decoration: InputDecoration(
+                  decoration: const InputDecoration(
                     border: OutlineInputBorder(
                       borderSide: BorderSide(color: Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
                     ),
@@ -77,19 +104,28 @@ Todas as telas foram feitas baseadas nos protótipos de baixa resolução anteri
                     fillColor: Color.fromRGBO(240, 236, 236, 1.0),
                     labelText: 'Senha',
                   ),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Por favor insira uma senha';
+                    }
+                      return null;
+                  },
                 ),
               ),
-              const SizedBox(
-                height: 30,
-              ),
+              const SizedBox(height: 30),
               Padding(
                 padding: const EdgeInsets.only(left: 50, right: 50),
                 child: SizedBox(
-                  width: getScreenWidth(),
+                  width: MediaQuery.of(context).size.width, // Corrigido para usar MediaQuery
                   height: 60,
                   child: TextButton(
                     onPressed: () {
-                      Navigator.pop(context);
+                      if (formKey.currentState?.validate() ?? false) {
+                        Navigator.pop(context);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Usuário cadastrado com sucesso!')),
+                        );
+                      }
                     },
                     style: TextButton.styleFrom(
                       backgroundColor: const Color(0xFF585454),
@@ -108,16 +144,12 @@ Todas as telas foram feitas baseadas nos protótipos de baixa resolução anteri
                   ),
                 ),
               ),
+              const SizedBox(height: 12.0),
             ],
           ),
         );
       }
     }
-
-    double getScreenWidth() {
-        // ignore: deprecated_member_use
-        return WidgetsBinding.instance.window.physicalSize.width / WidgetsBinding.instance.window.devicePixelRatio;
-      }
 
 
 <h2>Tela de Login do usuário</h2>
@@ -133,9 +165,9 @@ O script é bem simples. Sua lógica que precisa ser explicada é quanto à tran
 <h3>Script</h3>
 
     import 'package:explore_sp/cadastro.dart';
-    import 'package:explore_sp/home.dart';
     import 'package:flutter/material.dart';
     import 'package:flutter/services.dart';
+    import 'package:explore_sp/home.dart';  // Ajuste os imports conforme necessário
 
     class Usuario {
       final String nome;
@@ -144,16 +176,15 @@ O script é bem simples. Sua lógica que precisa ser explicada é quanto à tran
     }
 
     class Login extends StatefulWidget {
-    const Login({super.key});
+      const Login({super.key});
 
       @override
-      State<StatefulWidget> createState() {
-      return LoginStates();
-      }
+      State<Login> createState() => LoginStates();
     }
 
     class LoginStates extends State<Login> {
-      String n_usu = '';
+      final _formKey = GlobalKey<FormState>();
+      String _nUsu = '';
 
       @override
       void initState() {
@@ -163,134 +194,178 @@ O script é bem simples. Sua lógica que precisa ser explicada é quanto à tran
       @override
       Widget build(BuildContext context) {
         return Scaffold(
-          body: Column(
-            children: <Widget>[
-              Image.network(
-                  'https://raw.githubusercontent.com/MatheusGamaRussi/AppSaoPauloTurismo/main/Images/paulista.jpg'),
-                  const SizedBox(
-                height: 105,
-              ),
-              Padding(
-                padding: EdgeInsets.only(left: 50, right: 50),
-                child: TextFormField(
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color:
-                            Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
-                  ),
-                  filled: true,
-                  fillColor: Color.fromRGBO(240, 236, 236, 1.0),
-                  labelText: 'Nome de usuário',
-                ),
-                onChanged: (value) {
-                  n_usu = value;
-                },
-                inputFormatters: [LengthLimitingTextInputFormatter(50)]),
-          ),
-          const SizedBox(
-            height: 30,
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: 50, right: 50),
-            child: TextFormField(
-              obscureText: true,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(
-                  borderSide: BorderSide(
-                      color:
-                          Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
-                ),
-                filled: true,
-                fillColor: Color.fromRGBO(240, 236, 236, 1.0),
-                labelText: 'Senha',
-              ),
-              inputFormatters: [LengthLimitingTextInputFormatter(50)],
-            ),
-          ),
-          const SizedBox(
-            height: 30,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              SizedBox(
-                width: 175,
-                height: 60,
-                child: TextButton(
-                  onPressed: () {
-                    Usuario usu = Usuario(n_usu);
-
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const HomePage(),
-                          settings: RouteSettings(arguments: usu)),
-                    );
-                  },
-                  style: TextButton.styleFrom(
-                    backgroundColor: const Color(0xFF585454),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5.0),
-                    ),
-                  ),
-                  child: const Text(
-                    'Continuar',
-                    style: TextStyle(
-                      color: Color(0xFFd5d5d5),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(
-                width: 60,
-              ),
-              Column(
+          body: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              child: Column(
                 children: <Widget>[
-                  const Text(
-                    'Primeira vez aqui?',
-                    style: TextStyle(
-                      color: Color.fromRGBO(129, 127, 127, 1),
-                      fontWeight: FontWeight.bold,
+                  Image.network(
+                    'https://raw.githubusercontent.com/MatheusGamaRussi/AppSaoPauloTurismo/main/Images/paulista.jpg',
+                  ),
+                  const SizedBox(height: 30),
+                  
+                  const Center(
+                    child: Text(
+                      'Login',
+                      style: TextStyle(
+                        color:  Color(0xFF585454),
+                        fontSize: 30.0,
+                      ),
+                    ),                
+                  ),
+
+                  const SizedBox(height: 30),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 50),
+                    child: TextFormField(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
+                        ),
+                        filled: true,
+                        fillColor: Color.fromRGBO(240, 236, 236, 1.0),
+                        labelText: 'Nome de usuário',
+                      ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Por favor insira um Nome';
+                        }
+                        return null;
+                      },
+                      onChanged: (value) {
+                        setState(() {
+                          _nUsu = value;
+                        });
+                      },
+                      inputFormatters: [LengthLimitingTextInputFormatter(50)],
                     ),
                   ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const Cadastro()),
-                      );
-                    },
-                    child: const Text(
-                      'Cadastre-se!',
-                      style: TextStyle(
-                        color: Color(0xFF585454),
-                        fontWeight: FontWeight.bold,
+                  const SizedBox(height: 30),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 50),
+                    child: TextFormField(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
+                        ),
+                        filled: true,
+                        fillColor: Color.fromRGBO(240, 236, 236, 1.0),
+                        labelText: 'E-mail',
                       ),
+                      validator: (value) {
+                        RegExp emailRegex = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+                        if (value == null || value.isEmpty) {
+                          return 'Por favor insira um email válido';
+                        } else if (!emailRegex.hasMatch(value)) {
+                          return 'Email inválido';
+                        }
+                        return null;
+                      },
+                      inputFormatters: [LengthLimitingTextInputFormatter(50)],
                     ),
-                  )
+                  ),
+
+                  const SizedBox(height: 30),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 50),
+                    child: TextFormField(
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
+                        ),
+                        filled: true,
+                        fillColor: Color.fromRGBO(240, 236, 236, 1.0),
+                        labelText: 'Senha',
+                      ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Por favor insira uma senha';
+                        }
+                        return null;
+                      },
+                      inputFormatters: [LengthLimitingTextInputFormatter(50)],
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      SizedBox(
+                        width: 175,
+                        height: 60,
+                        child: TextButton(
+                          onPressed: () {
+                            if (_formKey.currentState?.validate() ?? false) {
+                              Usuario usu = Usuario(_nUsu);
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const HomePage(),
+                                  settings: RouteSettings(arguments: usu),
+                                ),
+                              );
+                            }
+                          },
+                          style: TextButton.styleFrom(
+                            backgroundColor: const Color(0xFF585454),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                            ),
+                          ),
+                          child: const Text(
+                            'Continuar',
+                            style: TextStyle(
+                              color: Color(0xFFd5d5d5),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 60),
+                      Column(
+                        children: <Widget>[
+                          const Text(
+                            'Primeira vez aqui?',
+                            style: TextStyle(
+                              color: Color.fromRGBO(129, 127, 127, 1),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => const Cadastro()));
+                            },
+                            child: const Text(
+                              'Cadastre-se!',
+                              style: TextStyle(
+                                color: Color(0xFF585454),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),                        
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12.0,)
                 ],
-              )
-            ],
-          )
-        ],
+              ),
+            ),
           ),
         );
       }
-        }
-
-      double getScreenWidth() {
-      // ignore: deprecated_member_use
-      return WidgetsBinding.instance.window.physicalSize.width /
-      // ignore: deprecated_member_use
-      WidgetsBinding.instance.window.devicePixelRatio;
     }
 
+    double getScreenWidth(BuildContext context) {
+      return MediaQuery.of(context).size.width;
+    }
+
+
 <h2>Home</h2>
-Por fim, com a tela de cadastro e de Login feitas, foi-se necessário a criação da Homepage do app, que nos apresenta diversas novidades. A começar pelo appBar no topo da página, com um menu hambúrguer, que dará acesso à pagina de locais favoritos assim que ela for feita, bem como um botão de pesquisa, que ainda vai ser implementado.
+Com a tela de cadastro e de Login feitas, foi-se necessário a criação da Homepage do app, que nos apresenta diversas novidades. A começar pelo appBar no topo da página, com um menu hambúrguer, que dará acesso à pagina de locais favoritos assim que ela for feita, bem como um botão de pesquisa, que ainda vai ser implementado.
 <br><br>
 Com a tela de cadastro e de Login feitas, foi-se necessário a criação da Homepage do app, que nos apresenta diversas novidades. A começar pelo appBar no topo da página, com um menu hambúrguer, que dará acesso à pagina de locais favoritos assim que ela for feita, bem como um botão de pesquisa, que há de ser implementado. Logo abaixo, tem um texto que diz "Entrou como:" e depois, o nome que o usuário digitou no formulário de login do qual ele acabou de passar. A lógica por trás é bem simples, eu apenas resgato a instância "usuário" do script de Login, e atribuo no texto, com concatenação, o nome do usuário
 <br><br>
@@ -303,162 +378,331 @@ A lógica do script, deixando de lado a parte visual do app, funciona de maneira
 
 <h3>Script</h3>
 
-    import 'package:explore_sp/cadastro.dart';
-    import 'package:explore_sp/home.dart';
+    import 'package:explore_sp/detalhes_local.dart';
+    import 'package:explore_sp/login.dart';
     import 'package:flutter/material.dart';
-    import 'package:flutter/services.dart';
+    import 'package:explore_sp/local.dart';
+    import 'package:url_launcher/url_launcher.dart';
 
-    class Usuario {
-      final String nome;
-
-      const Usuario(this.nome);
-    }
-
-    class Login extends StatefulWidget {
-      const Login({super.key});
+    class HomePage extends StatefulWidget {
+      const HomePage({super.key});
 
       @override
       State<StatefulWidget> createState() {
-        return LoginStates();
+        return HomeStates();
       }
     }
 
-    class LoginStates extends State<Login> {
-      String n_usu = '';
+    Future<void> EnviarMaps(String uri_button) async {
+      try {
+        final Uri url = Uri.parse(uri_button);
+          if (!await launchUrl(url)) {
+              throw Exception('Could not launch $url');
+          }
+      } catch (e) {
+        print("Deu não ó");
+      }
+    }
+
+
+    class HomeStates extends State<HomePage> {
+      String n_local = '';
+      String end_local = '';
+      String path_img_local = '';
+      String desc_local = '';
 
       @override
       void initState() {
         super.initState();
-          }
+      }
 
       @override
       Widget build(BuildContext context) {
-      return Scaffold(
-      body: Column(
-        children: <Widget>[
-          Image.network(
-              'https://raw.githubusercontent.com/MatheusGamaRussi/AppSaoPauloTurismo/main/Images/paulista.jpg'),
-          const SizedBox(
-            height: 105,
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: 50, right: 50),
-            child: TextFormField(
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color:
-                            Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
+        final usuario = ModalRoute.of(context)!.settings.arguments as Usuario;
+
+        return Scaffold(
+          appBar: AppBar(backgroundColor: const Color(0xFF585454), actions: [
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(Icons.search),
+              color: Colors.white,
+            ),
+          ]),
+          drawer: const NavDrawer(),
+          body: SingleChildScrollView(
+            child: Center(
+              child: Column(
+                children: <Widget>[
+                  Column(
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.all(15),
+                        child: Text(
+                          "Você entrou como: ${usuario.nome}",
+                          textAlign: TextAlign.justify,
+                          style: const TextStyle(
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        width: 350,
+                        height: 250,
+                        margin: const EdgeInsets.only(top: 15),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(25),
+                            image: const DecorationImage(
+                              image: AssetImage('assets/img/1-masp.jpg'),
+                              fit: BoxFit.cover,
+                            )),
+                      ),
+                      Padding(
+                        padding:
+                            const EdgeInsets.only(left: 50, right: 50, top: 10),
+                        child: Row(
+                          children: <Widget>[
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                  foregroundColor: const Color(0xFF585454),
+                                  textStyle:
+                                      const TextStyle(fontWeight: FontWeight.bold)),
+                              child:
+                                  const Text('MASP - Museu de Artes de São Paulo'),
+                              onPressed: () {
+                                n_local = 'MASP - Museu de Artes de São Paulo';
+                                end_local =
+                                    'Av. Paulista, 1578 - Bela Vista, São Paulo - SP, 01310-200';
+                                path_img_local = 'assets/img/1-masp.jpg';
+                                desc_local =
+                                    'O Museu de Arte de São Paulo (MASP), fundado em 1947, é um dos mais importantes museus de arte da América Latina. Localizado na Avenida Paulista, em São Paulo, destaca-se por seu icônico prédio de vidro e concreto suspenso projetado por Lina Bo Bardi. O MASP abriga uma vasta coleção de obras que abrangem desde o Renascimento até a arte contemporânea, incluindo peças de grandes mestres como Van Gogh, Rembrandt e Portinari.';
+
+                                Local local = Local(
+                                    n_local, end_local, path_img_local, desc_local);
+
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => DetalhesLocal(),
+                                      settings: RouteSettings(arguments: local)),
+                                );
+                              },
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            const Favorite(),
+                            IconButton(
+                              onPressed: () => EnviarMaps('https://www.google.com.br/maps/place/Museu+de+Arte+de+S%C3%A3o+Paulo+Assis+Chateaubriand/@-23.5614091,-46.6584568,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce59ceb1eb771f:0xe904f6a669744da1!8m2!3d-23.561414!4d-46.6558819!16zL20vMDJfazR2?entry=ttu&g_ep=EgoyMDI0MDkxNi4wIKXMDSoASAFQAw%3D%3D'),
+                              icon: const Icon(
+                                Icons.place,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  filled: true,
-                  fillColor: Color.fromRGBO(240, 236, 236, 1.0),
-                  labelText: 'Nome de usuário',
-                ),
-                onChanged: (value) {
-                  n_usu = value;
-                },
-                inputFormatters: [LengthLimitingTextInputFormatter(50)]),
-          ),
-          const SizedBox(
-            height: 30,
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: 50, right: 50),
-            child: TextFormField(
-              obscureText: true,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(
-                  borderSide: BorderSide(
-                      color:
-                          Color.fromRGBO(240, 236, 236, 1.0)), // Cor da borda
-                ),
-                filled: true,
-                fillColor: Color.fromRGBO(240, 236, 236, 1.0),
-                labelText: 'Senha',
+                  Column(
+                    children: <Widget>[
+                      Container(
+                        width: 350,
+                        height: 250,
+                        margin: const EdgeInsets.only(top: 15),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(25),
+                            image: const DecorationImage(
+                              image: AssetImage('assets/img/2-rock.jpg'),
+                              fit: BoxFit.cover,
+                            )),
+                      ),
+                      Padding(
+                        padding:
+                            const EdgeInsets.only(left: 50, right: 50, top: 10),
+                        child: Row(
+                          children: <Widget>[
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                  foregroundColor: const Color(0xFF585454),
+                                  textStyle:
+                                      const TextStyle(fontWeight: FontWeight.bold)),
+                              child: const Text('Galeria do Rock'),
+                              onPressed: () {
+                                n_local = 'Galeria do Rock';
+                                end_local =
+                                    'Av. São João, 439 - República, São Paulo - SP, 01035-000';
+                                path_img_local = 'assets/img/2-rock.jpg';
+                                desc_local =
+                                    'A Galeria do Rock, inaugurada em 1963, é um centro comercial emblemático de São Paulo localizado no centro da cidade. Famosa por sua forte ligação com a cultura jovem e a cena musical, especialmente o rock, a galeria abriga mais de 450 lojas que vendem discos, roupas, acessórios, tatuagens e piercings. É um ponto de encontro vibrante para amantes da música, arte urbana e cultura alternativa.';
+
+                                Local local = Local(
+                                    n_local, end_local, path_img_local, desc_local);
+
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => DetalhesLocal(),
+                                      settings: RouteSettings(arguments: local)),
+                                );
+                              },
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            const Favorite(),
+                            IconButton(
+                              onPressed: () => EnviarMaps('https://www.google.com.br/maps/place/Galeria+do+Rock/@-23.5435165,-46.6411214,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce58519cff9bc3:0x6aa55e7150be1971!8m2!3d-23.5435214!4d-46.6385411!16s%2Fg%2F122nzgfl?entry=ttu&g_ep=EgoyMDI0MDkxNi4wIKXMDSoASAFQAw%3D%3D'),
+                              icon: Icon(
+                                Icons.place,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    children: <Widget>[
+                      Container(
+                        width: 350,
+                        height: 250,
+                        margin: const EdgeInsets.only(top: 15),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(25),
+                            image: const DecorationImage(
+                              image: AssetImage('assets/img/3-farol.png'),
+                              fit: BoxFit.cover,
+                            )),
+                      ),
+                      Padding(
+                        padding:
+                            const EdgeInsets.only(left: 50, right: 50, top: 10),
+                        child: Row(
+                          children: <Widget>[
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                  foregroundColor: const Color(0xFF585454),
+                                  textStyle:
+                                      const TextStyle(fontWeight: FontWeight.bold)),
+                              child: const Text('Farol Santander'),
+                              onPressed: () {
+                                n_local = 'Farol Santander';
+                                end_local =
+                                    'R. João Brícola, 24 - Centro Histórico de São Paulo, São Paulo - SP, 01014-900';
+                                path_img_local = 'assets/img/3-farol.png';
+                                desc_local =
+                                    'O Farol Santander, inaugurado em 2018, está situado no histórico Edifício Altino Arantes, no centro de São Paulo. Antiga sede do Banespa, o prédio, inspirado no Empire State Building, oferece exposições de arte, um mirante com vista panorâmica da cidade, e espaços culturais e de inovação. Com 35 andares, é um marco arquitetônico e cultural que conecta a história paulistana com o futuro.';
+
+                                Local local = Local(
+                                    n_local, end_local, path_img_local, desc_local);
+
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => DetalhesLocal(),
+                                      settings: RouteSettings(arguments: local)),
+                                );
+                              },
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            const Favorite(),
+                            IconButton(
+                              onPressed: () => EnviarMaps('https://www.google.com.br/maps/place/Farol+Santander/@-23.5456861,-46.6366109,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce5855009a948d:0xd1203c2a6f62b6a9!8m2!3d-23.545691!4d-46.6340306!16s%2Fg%2F1jky3rlrl?entry=ttu&g_ep=EgoyMDI0MDkxNi4wIKXMDSoASAFQAw%3D%3D'),
+                              icon: const Icon(
+                                Icons.place,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              inputFormatters: [LengthLimitingTextInputFormatter(50)],
             ),
           ),
-          const SizedBox(
-            height: 30,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              SizedBox(
-                width: 175,
-                height: 60,
-                child: TextButton(
-                  onPressed: () {
-                    Usuario usu = Usuario(n_usu);
-
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const HomePage(),
-                          settings: RouteSettings(arguments: usu)),
-                    );
-                  },
-                  style: TextButton.styleFrom(
-                    backgroundColor: const Color(0xFF585454),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5.0),
-                    ),
-                  ),
-                  child: const Text(
-                    'Continuar',
-                    style: TextStyle(
-                      color: Color(0xFFd5d5d5),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(
-                width: 60,
-              ),
-              Column(
-                children: <Widget>[
-                  const Text(
-                    'Primeira vez aqui?',
-                    style: TextStyle(
-                      color: Color.fromRGBO(129, 127, 127, 1),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const Cadastro()),
-                      );
-                    },
-                    child: const Text(
-                      'Cadastre-se!',
-                      style: TextStyle(
-                        color: Color(0xFF585454),
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  )
-                ],
-              )
-            ],
-          )
-        ],
-      ),
         );
       }
     }
 
-    double getScreenWidth() {
-      // ignore: deprecated_member_use
-      return WidgetsBinding.instance.window.physicalSize.width /
-          // ignore: deprecated_member_use
-      WidgetsBinding.instance.window.devicePixelRatio;
+    class NavDrawer extends StatelessWidget {
+      const NavDrawer({super.key});
+
+      @override
+      Widget build(BuildContext context) => Drawer(
+            child: SingleChildScrollView(
+                child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Container(
+                  width: 30,
+                  height: 90,
+                  color: const Color(0xFF585454),
+                  child: const Center(
+                    child: Text(
+                      'ExploreSP',
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 10, bottom: 10),
+                  child: Column(
+                    children: <Widget>[
+                      TextButton(
+                        onPressed: () {},
+                        child: const Text(
+                          'Favoritos',
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                              color: Color(0xFF585454)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            )),
+          );
     }
+
+    class Favorite extends StatefulWidget {
+      const Favorite({super.key});
+
+      @override
+      State<Favorite> createState() => FavoriteState();
+    }
+
+    class FavoriteState extends State<Favorite> {
+      // ignore: non_constant_identifier_names
+      bool is_favorite = false;
+
+      void toggleButton() {
+        setState(() {
+          is_favorite = !is_favorite;
+        });
+      }
+
+      @override
+      Widget build(BuildContext context) {
+        return GestureDetector(
+          onTap: toggleButton,
+          child: is_favorite
+              ? const Icon(
+                  Icons.favorite,
+                  color: Colors.red,
+                )
+              : const Icon(Icons.favorite_outline),
+        );
+      }
+    }
+
 
 <h2>Detalhes dos Locais</h2>
 E por fim, após a criação da Homepage, bem como os locais e seus respectivos dados, precisamos criar uma tela de detalhes do local. Ele é composto por 4 elementos principais, a imagem do local em maior tamanho para maior nível de detalhes, em seguida, um bloco mostrando o nome do local juntamente de seu endereço com CEP, e finalizando, uma pequena descrição do local.
